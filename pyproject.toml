@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.12"
 license = { text = "CC BY-NC-SA 4.0" }
 authors = [
-    { name = "Jesús Del Mar Rodríguez", email = "jesusdelmar.r@gmail.com" }
+    { name = "Comunidad SIGEPIROS" }
 ]
 keywords = ["robotics", "line-follower", "education", "venezuela", "sigepiros"]
 dependencies = [

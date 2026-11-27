@@ -4,8 +4,8 @@ SIGEPIROS V1.2.3 - Aplicación Android (Kivy)
 Generador de pistas para robot seguidor de líneas.
 Versión adaptada para Android usando Kivy + Buildozer.
 
-Autor original: Jesús Del Mar Rodríguez
 Proyecto original: https://github.com/eduroboticave/sigepiros
+Apoyo institucional: MINCYT Venezuela - https://mincyt.gob.ve/
 Licencia: CC BY-NC-SA 4.0
 """
 

@@ -36,9 +36,8 @@ https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.es
 
 **SIGEPIROS V1.2.3** — Generador de pistas para robot seguidor de líneas
 
-- **Autor original:** Jesús Del Mar Rodríguez (jesusdelmar.r@gmail.com)
-- **Fecha:** Marzo 2025
-- **Repositorio original:** https://github.com/eduroboticave/sigepiros
+- **Proyecto original:** https://github.com/eduroboticave/sigepiros
+- **Apoyo institucional:** Ministerio de Ciencia, Tecnología e Innovación (MINCYT) — https://mincyt.gob.ve/
 - **Licencia original:** CC BY-NC-SA 4.0
 
 Esta reconstrucción del código fuente descompilado conserva la misma licencia y atribución.

@@ -1,6 +1,6 @@
 ﻿#=======================================
-# Marzo 2025: JesÃºs Del Mar RodrÃ­guez
-# jesusdelmar.r@gmail.com
+# Proyecto original: https://github.com/eduroboticave/sigepiros
+# Apoyo institucional: MINCYT Venezuela - https://mincyt.gob.ve/
 # VersiÃ³n Python utiizada: 3.12.3
 # Proyecto de cÃ³digo abierto registrado bajo licencia Creative Commons Internacional 4.0 
 # AtribuciÃ³n/Reconocimiento-NoComercial-CompartirIgual 4.0 Internacional

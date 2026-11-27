@@ -14,9 +14,9 @@
 #    instrucciones. Las unicas diferencias son 4 instrucciones NOP (sin
 #    efecto en ejecucion) y los numeros de linea.
 #
-#  AUTORIA ORIGINAL
-#    Jesus Del Mar Rodriguez - jesusdelmar.r@gmail.com - Marzo 2025
+#  PROYECTO ORIGINAL
 #    https://github.com/eduroboticave/sigepiros
+#    Apoyo institucional: MINCYT Venezuela - https://mincyt.gob.ve/
 #    Licencia CC BY-NC-SA 4.0
 # ============================================================================
 

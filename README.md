@@ -190,20 +190,17 @@ Este código fuente fue descompilado del ejecutable `Sigepiros-V1.2.3.exe` (PyIn
 
 Este proyecto es una reconstrucción del código original bajo licencia **Creative Commons Atribución/Reconocimiento-NoComercial-CompartirIgual 4.0 Internacional**.
 
-**Autor Original:** Jesús Del Mar Rodríguez  
-**Contacto:** jesusdelmar.r@gmail.com  
-**Fecha:** Marzo 2025  
-**Origen:** https://github.com/eduroboticave/sigepiros
+- **Proyecto original:** https://github.com/eduroboticave/sigepiros
 
 ## 🙏 Agradecimientos
 
-Este proyecto fue desarrollado con el apoyo del **Ministerio de Ciencia, Tecnología e Innovación de Venezuela** (MINCYT), contribuyendo al fomento de la robótica educativa en Venezuela.
+Proyecto desarrollado con el apoyo del **Ministerio de Ciencia, Tecnología e Innovación de Venezuela** (MINCYT), contribuyendo al fomento de la robótica educativa en Venezuela.
 
 ## 📧 Contacto
 
 Para consultas, reportes de errores o colaboraciones, visite:
-- **Repositorio original:** https://github.com/eduroboticave/sigepiros
-- **Autor original:** https://github.com/eduroboticave
+- **Proyecto original:** https://github.com/eduroboticave
+- **MINCYT:** https://mincyt.gob.ve/
 
 ---
 
@@ -212,6 +209,6 @@ Para consultas, reportes de errores o colaboraciones, visite:
 **Desarrollado para la comunidad educativa de robótica en Venezuela**
 
 [![Venezuela](https://img.shields.io/badge/Pa%C3%ADs-Venezuela-red)](https://es.wikipedia.org/wiki/Venezuela)
-[![MINCYT](https://img.shields.io/badge/Ministerio-Ciencia_Tecnolog%C3%ADa_e_Innovaci%C3%B3n-green)](https://es.wikipedia.org/wiki/Ministerio_de_Ciencia,_Tecnolog%C3%ADa_e_Innovaci%C3%B3n_de_Venezuela)
+[![MINCYT](https://img.shields.io/badge/Ministerio-Ciencia_Tecnolog%C3%ADa_e_Innovaci%C3%B3n-green)](https://mincyt.gob.ve/)
 
 </div>

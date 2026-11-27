@@ -61,5 +61,6 @@ El workflow de GitHub Actions (`.github/workflows/build.yml`) incluye un job `bu
 
 ## Autoría
 
-- **Autor original:** Jesús Del Mar Rodríguez — https://github.com/eduroboticave/sigepiros
+- **Proyecto original:** https://github.com/eduroboticave/sigepiros
+- **Apoyo institucional:** MINCYT — https://mincyt.gob.ve/
 - **Licencia:** CC BY-NC-SA 4.0

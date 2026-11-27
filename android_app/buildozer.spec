@@ -23,10 +23,13 @@ orientation = portrait
 fullscreen = 0
 
 # Arquitecturas
-android.archs = arm64-v8a, armeabi-v7a
+android.archs = arm64-v8a
 android.allow_backup = True
 android.accept_sdk_license = True
 android.permissions = WRITE_EXTERNAL_STORAGE, READ_EXTERNAL_STORAGE
+
+# Versión de python-for-android (estable, Python 3.11)
+p4a.branch = v2024.01.21
 
 # API mínimo
 android.api = 33
