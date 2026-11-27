@@ -208,7 +208,8 @@ Para consultas, reportes de errores o colaboraciones, visite:
 
 **Desarrollado para la comunidad educativa de robótica en Venezuela**
 
-[![Venezuela](https://img.shields.io/badge/Pa%C3%ADs-Venezuela-red)](https://es.wikipedia.org/wiki/Venezuela)
-[![MINCYT](https://img.shields.io/badge/Ministerio-Ciencia_Tecnolog%C3%ADa_e_Innovaci%C3%B3n-green)](https://mincyt.gob.ve/)
+<a href="https://es.wikipedia.org/wiki/Venezuela"><img src="assets/venezuela.png" alt="Venezuela" height="40"></a>
+&nbsp;&nbsp;
+<a href="https://mincyt.gob.ve/"><img src="assets/mincyt.png" alt="MINCYT" height="40"></a>
 
 </div>

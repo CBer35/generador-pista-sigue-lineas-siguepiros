@@ -42,7 +42,7 @@ android.ndk_api = 24
 # presplash.filename = %(source.dir)s/presentacion.png
 
 # Depuración
-android.debug_artifact = 1
+android.debug_artifact = apk
 
 [buildozer]
 log_level = 2
