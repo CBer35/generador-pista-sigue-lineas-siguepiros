@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sigepiros"
+version = "1.2.3"
+description = "Generador de pistas para robot seguidor de líneas SIGEPIROS"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "CC BY-NC-SA 4.0" }
+authors = [
+    { name = "Jesús Del Mar Rodríguez", email = "jesusdelmar.r@gmail.com" }
+]
+keywords = ["robotics", "line-follower", "education", "venezuela", "sigepiros"]
+dependencies = [
+    "PySide6>=6.8.2.1",
+    "Pillow>=11.1.0",
+    "numpy>=2.2.3",
+    "PyYAML>=6.0.2",
+]
+
+[project.urls]
+Homepage = "https://github.com/CBer35/generador-pista-sigue-lineas-siguepiros"
+"Project Original" = "https://github.com/eduroboticave/sigepiros"
+
+[tool.setuptools]
+py-modules = ["main_1", "pista_creator5"]

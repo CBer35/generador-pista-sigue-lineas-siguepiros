@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIGEPIROS - Generador de Pistas para Robot Seguidor de Líneas</title>
+  <meta name="description" content="Generador de pistas para robots seguidores de línea. Proyecto educativo de robótica con apoyo del MINCYT Venezuela.">
+  <link rel="icon" type="image/png" href="assets/sigepiros.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --amarillo: #FFCC00;
+      --azul: #003DA5;
+      --rojo: #CF142B;
+      --oscuro: #0a0e1a;
+      --oscuro2: #111827;
+      --superficie: #1a2235;
+      --superficie2: #232d42;
+      --texto: #f1f5f9;
+      --texto-suave: #94a3b8;
+      --borde: #2d3a52;
+      --verde: #10b981;
+      --degradado: linear-gradient(135deg, #003DA5 0%, #0a0e1a 50%, #CF142B 100%);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--oscuro);
+      color: var(--texto);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* BANDERA VENEZUELA - barra superior */
+    .bandera {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      z-index: 1001;
+      background: linear-gradient(90deg,
+        var(--amarillo) 0%, var(--amarillo) 33.33%,
+        var(--azul) 33.33%, var(--azul) 66.66%,
+        var(--rojo) 66.66%, var(--rojo) 100%);
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 4px; left: 0; right: 0;
+      z-index: 1000;
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(10, 14, 26, 0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--borde);
+      transition: all .3s;
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+    .nav-brand .logo-mini {
+      width: 36px; height: 36px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 2px solid var(--borde);
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--texto-suave);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: .95rem;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--amarillo); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 8rem 2rem 4rem;
+      background: var(--degradado);
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 30%, rgba(255,204,0,.12) 0%, transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(207,20,43,.12) 0%, transparent 40%);
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 900px;
+      animation: fadeUp 1s ease;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.15);
+      padding: .5rem 1.25rem;
+      border-radius: 100px;
+      font-size: .85rem;
+      font-weight: 500;
+      margin-bottom: 2rem;
+      backdrop-filter: blur(8px);
+    }
+    .hero-badge .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--verde);
+      box-shadow: 0 0 12px var(--verde);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: .4; }
+    }
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      letter-spacing: -.02em;
+    }
+    .hero h1 .grad {
+      background: linear-gradient(135deg, var(--amarillo), #ff9500);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero p.subtitle {
+      font-size: clamp(1rem, 2vw, 1.3rem);
+      color: rgba(241,245,249,.85);
+      max-width: 700px;
+      margin: 0 auto 2.5rem;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      padding: .9rem 2rem;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: all .25s;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-primary {
+      background: var(--amarillo);
+      color: #0a0e1a;
+      box-shadow: 0 8px 24px rgba(255,204,0,.25);
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px rgba(255,204,0,.4);
+    }
+    .btn-secondary {
+      background: rgba(255,255,255,.08);
+      color: var(--texto);
+      border: 1px solid rgba(255,255,255,.2);
+      backdrop-filter: blur(8px);
+    }
+    .btn-secondary:hover {
+      background: rgba(255,255,255,.15);
+      transform: translateY(-3px);
+    }
+
+    /* SECCIONES */
+    section { padding: 6rem 2rem; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .section-tag {
+      display: inline-block;
+      color: var(--amarillo);
+      font-weight: 600;
+      font-size: .85rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700;
+      margin-bottom: 1rem;
+      letter-spacing: -.02em;
+    }
+    .section-desc {
+      color: var(--texto-suave);
+      font-size: 1.1rem;
+      max-width: 700px;
+      margin-bottom: 3rem;
+    }
+
+    /* INFO CARDS */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+    .info-card {
+      background: var(--superficie);
+      border: 1px solid var(--borde);
+      border-radius: 16px;
+      padding: 2rem;
+      transition: all .3s;
+    }
+    .info-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--amarillo);
+      box-shadow: 0 10px 40px rgba(0,0,0,.3);
+    }
+    .info-icon {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1.25rem;
+      background: rgba(255,204,0,.1);
+      border: 1px solid rgba(255,204,0,.2);
+    }
+    .info-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.2rem;
+      margin-bottom: .75rem;
+    }
+    .info-card p {
+      color: var(--texto-suave);
+      font-size: .95rem;
+    }
+
+    /* PIEZAS GALERÍA */
+    .piezas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 1rem;
+    }
+    .pieza {
+      background: var(--superficie);
+      border: 1px solid var(--borde);
+      border-radius: 12px;
+      padding: 1rem;
+      text-align: center;
+      transition: all .3s;
+    }
+    .pieza:hover {
+      border-color: var(--azul);
+      transform: scale(1.05);
+    }
+    .pieza img {
+      width: 100%;
+      border-radius: 8px;
+      margin-bottom: .5rem;
+      background: #fff;
+    }
+    .pieza span {
+      font-size: .8rem;
+      color: var(--texto-suave);
+      font-weight: 500;
+    }
+
+    /* FUNCIONES */
+    .funciones-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+    @media (max-width: 768px) {
+      .funciones-grid { grid-template-columns: 1fr; }
+    }
+    .funcion-bloque {
+      background: var(--superficie);
+      border: 1px solid var(--borde);
+      border-radius: 16px;
+      padding: 2rem;
+    }
+    .funcion-bloque h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.3rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+    }
+    .funcion-bloque ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: .9rem;
+    }
+    .funcion-bloque li {
+      padding-left: 1.5rem;
+      position: relative;
+      color: var(--texto-suave);
+      font-size: .95rem;
+    }
+    .funcion-bloque li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--amarillo);
+      font-weight: 700;
+    }
+    .funcion-bloque code {
+      background: rgba(255,204,0,.1);
+      color: var(--amarillo);
+      padding: .15rem .4rem;
+      border-radius: 4px;
+      font-size: .85em;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* DIFICULTADES */
+    .dificultades {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .dificultad {
+      background: var(--superficie);
+      border: 1px solid var(--borde);
+      border-radius: 16px;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: all .3s;
+    }
+    .dificultad:hover {
+      transform: translateY(-5px);
+    }
+    .dificultad .nivel-1 { border-top: 4px solid var(--verde); }
+    .dificultad .nivel-2 { border-top: 4px solid var(--amarillo); }
+    .dificultad .nivel-3 { border-top: 4px solid var(--rojo); }
+    .dificultad h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.4rem;
+      margin-bottom: .5rem;
+    }
+    .dificultad .badge-nivel {
+      display: inline-block;
+      font-size: .75rem;
+      font-weight: 700;
+      padding: .25rem .75rem;
+      border-radius: 100px;
+      margin-bottom: 1rem;
+    }
+    .badge-verde { background: rgba(16,185,129,.15); color: var(--verde); }
+    .badge-amarillo { background: rgba(255,204,0,.15); color: var(--amarillo); }
+    .badge-rojo { background: rgba(207,20,43,.15); color: #ff6b7a; }
+    .dificultad p {
+      color: var(--texto-suave);
+      font-size: .95rem;
+      margin-bottom: 1rem;
+    }
+    .dificultad .specs {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: .5rem;
+    }
+    .dificultad .specs li {
+      font-size: .9rem;
+      color: var(--texto-suave);
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px dashed var(--borde);
+      padding-bottom: .5rem;
+    }
+    .dificultad .specs li span:last-child {
+      color: var(--texto);
+      font-weight: 600;
+    }
+
+    /* DESCARGA */
+    .descarga {
+      background: linear-gradient(135deg, var(--azul), var(--rojo));
+      border-radius: 24px;
+      padding: 4rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .descarga::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle at 30% 20%, rgba(255,204,0,.2) 0%, transparent 50%);
+    }
+    .descarga > * { position: relative; z-index: 2; }
+    .descarga h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      margin-bottom: 1rem;
+    }
+    .descarga p {
+      color: rgba(241,245,249,.9);
+      margin-bottom: 2rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .plataformas {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .plataforma {
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.25);
+      border-radius: 12px;
+      padding: 1rem 1.5rem;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all .25s;
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+    }
+    .plataforma:hover {
+      background: rgba(255,255,255,.25);
+      transform: translateY(-3px);
+    }
+
+    /* MINCYT */
+    .mincyt {
+      display: flex;
+      align-items: center;
+      gap: 3rem;
+      background: var(--superficie);
+      border: 1px solid var(--borde);
+      border-radius: 24px;
+      padding: 3rem;
+    }
+    @media (max-width: 768px) {
+      .mincyt { flex-direction: column; text-align: center; }
+    }
+    .mincyt-logo {
+      width: 120px; height: 120px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--azul), var(--rojo));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      flex-shrink: 0;
+      border: 3px solid var(--amarillo);
+    }
+    .mincyt h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.5rem;
+      margin-bottom: .5rem;
+    }
+    .mincyt p {
+      color: var(--texto-suave);
+    }
+    .mincyt .venezuela {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      margin-top: 1rem;
+      font-size: .9rem;
+      color: var(--amarillo);
+      font-weight: 600;
+    }
+    .bandera-mini {
+      width: 28px; height: 20px;
+      border-radius: 3px;
+      background: linear-gradient(180deg,
+        var(--amarillo) 0%, var(--amarillo) 33%,
+        var(--azul) 33%, var(--azul) 66%,
+        var(--rojo) 66%, var(--rojo) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .bandera-mini::after {
+      content: '★';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      color: #fff;
+      font-size: 9px;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--borde);
+      padding: 3rem 2rem;
+      text-align: center;
+      color: var(--texto-suave);
+      font-size: .9rem;
+    }
+    footer a {
+      color: var(--amarillo);
+      text-decoration: none;
+    }
+    footer a:hover { text-decoration: underline; }
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav { padding: 1rem; }
+      .nav-links { display: none; }
+      section { padding: 4rem 1.25rem; }
+      .hero { padding: 6rem 1.25rem 3rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bandera"></div>
+
+  <nav>
+    <div class="nav-brand">
+      <img src="assets/sigepiros.png" alt="SIGEPIROS" class="logo-mini" onerror="this.style.display='none'">
+      <span>SIGEPIROS</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#proyecto">Proyecto</a></li>
+      <li><a href="#funciones">Funciones</a></li>
+      <li><a href="#dificultades">Dificultades</a></li>
+      <li><a href="#descarga">Descarga</a></li>
+      <li><a href="#mincyt">MINCYT</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        Proyecto de Robótica Educativa · Venezuela
+      </div>
+      <h1>Generador de Pistas<br><span class="grad">SIGEPIROS</span></h1>
+      <p class="subtitle">
+        Herramienta de código abierto para generar pistas de seguimiento de línea
+        para robots educativos. Tres niveles de dificultad, intersecciones múltiples
+        y reportes automáticos de piezas y puntajes.
+      </p>
+      <div class="hero-buttons">
+        <a href="https://github.com/CBer35/generador-pista-sigue-lineas-siguepiros/releases" class="btn btn-primary">
+          ⬇ Descargar
+        </a>
+        <a href="https://github.com/eduroboticave/sigepiros" class="btn btn-secondary">
+          ★ Proyecto Original
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- PROYECTO -->
+  <section id="proyecto">
+    <div class="container">
+      <span class="section-tag">Sobre el proyecto</span>
+      <h2 class="section-title">¿Qué es SIGEPIROS?</h2>
+      <p class="section-desc">
+        SIGEPIROS es un generador de pistas para robots seguidores de línea,
+        desarrollado originalmente por Jesús Del Mar Rodríguez en marzo de 2025.
+        El sistema crea pistas visuales que pueden imprimirse y usarse en
+        competencias de robótica educativa. Esta es una reconstrucción del
+        código fuente descompilado del ejecutable original V1.2.3.
+      </p>
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="info-icon">🎨</div>
+          <h3>Interfaz Gráfica</h3>
+          <p>Construida con PySide6 (Qt 6). Interfaz intuitiva para seleccionar dificultad, ronda y generar pistas con vista previa en tiempo real.</p>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">🧩</div>
+          <h3>19 Piezas Diferentes</h3>
+          <p>Curvas de 90°, líneas rectas, intersecciones de 3 caminos, piezas especiales y discontinuidades configurables mediante YAML.</p>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">🔀</div>
+          <h3>Intersecciones Múltiples</h3>
+          <p>Generación de loops interconectados con hasta 6 intersecciones por pista. Algoritmo de backtracking para loops cerrados.</p>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">📊</div>
+          <h3>Reporte Automático</h3>
+          <p>Cuenta cada tipo de pieza y calcula el puntaje máximo según la dificultad y ronda. Exporta la pista como PNG, JPG, BMP o TIFF.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PIEZAS -->
+  <section style="background: var(--oscuro2);">
+    <div class="container">
+      <span class="section-tag">Componentes</span>
+      <h2 class="section-title">Galería de Piezas</h2>
+      <p class="section-desc">
+        Cada pieza se define en <code>config_pista.yaml</code> con propiedades de dificultad,
+        tipo de línea, continuidad e intersección. El sistema rota cada imagen
+        automáticamente para conectarla correctamente.
+      </p>
+      <div class="piezas-grid">
+        <div class="pieza"><img src="assets/pieza0.png" alt="Vacío"><span>Vacío</span></div>
+        <div class="pieza"><img src="assets/pieza1.png" alt="Recta"><span>Recta</span></div>
+        <div class="pieza"><img src="assets/pieza2.png" alt="Curva 90°"><span>Curva 90°</span></div>
+        <div class="pieza"><img src="assets/pieza3.png" alt="Curva"><span>Curva</span></div>
+        <div class="pieza"><img src="assets/pieza13.png" alt="Intersección"><span>Intersección</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FUNCIONES -->
+  <section id="funciones">
+    <div class="container">
+      <span class="section-tag">Código fuente</span>
+      <h2 class="section-title">Funciones Principales</h2>
+      <p class="section-desc">
+        El proyecto se divide en dos módulos principales: la interfaz gráfica
+        y el motor de generación de pistas.
+      </p>
+      <div class="funciones-grid">
+        <div class="funcion-bloque">
+          <h3>🖥️ main_1.py</h3>
+          <ul>
+            <li><code>Worker</code> — Hilo en segundo plano para generación asíncrona.</li>
+            <li><code>ImageViewerWindow</code> — Ventana modal para ver la pista completa.</li>
+            <li><code>ImageLabel</code> — Etiqueta con menú contextual para guardar/ver.</li>
+            <li><code>MainWindow</code> — Ventana principal y gestión de la aplicación.</li>
+            <li><code>update_max_pieces()</code> — Ajusta dimensiones según dificultad/ronda.</li>
+            <li><code>show_pista()</code> — Muestra la pista y calcula puntajes.</li>
+          </ul>
+        </div>
+        <div class="funcion-bloque">
+          <h3>⚙️ pista_creator5.py</h3>
+          <ul>
+            <li><code>generate_closed_loop()</code> — Genera loops cerrados aleatorios.</li>
+            <li><code>generate_attached_closed_loop()</code> — Crea loops con intersecciones.</li>
+            <li><code>verify_difficulty()</code> — Corrige curvas y rectas según nivel.</li>
+            <li><code>detect_path_segments()</code> — Detecta giros y direcciones.</li>
+            <li><code>rotate_image()</code> — Rota las piezas para conectar visualmente.</li>
+            <li><code>generate_pista_retry()</code> — Reintenta hasta obtener una pista válida.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIFICULTADES -->
+  <section id="dificultades" style="background: var(--oscuro2);">
+    <div class="container">
+      <span class="section-tag">Niveles</span>
+      <h2 class="section-title">Tres Dificultades</h2>
+      <p class="section-desc">
+        Cada nivel ajusta el tamaño del tablero, la cantidad de curvas,
+        discontinuidades e intersecciones.
+      </p>
+      <div class="dificultades">
+        <div class="dificultad">
+          <div class="nivel-1"></div>
+          <span class="badge-nivel badge-verde">NIVEL 1</span>
+          <h3>Aventura</h3>
+          <p>Ideal para principiantes. Pistas simples sin intersecciones.</p>
+          <ul class="specs">
+            <li><span>Curvas 90°</span><span>Mín. 4</span></li>
+            <li><span>Discontinuidades</span><span>0</span></li>
+            <li><span>Intersecciones</span><span>0</span></li>
+            <li><span>Tablero</span><span>3×3 a 5×5</span></li>
+          </ul>
+        </div>
+        <div class="dificultad">
+          <div class="nivel-2"></div>
+          <span class="badge-nivel badge-amarillo">NIVEL 2</span>
+          <h3>Desafío</h3>
+          <p>Nivel intermedio con intersecciones y discontinuidades.</p>
+          <ul class="specs">
+            <li><span>Curvas 90°</span><span>Mín. 6</span></li>
+            <li><span>Discontinuidades</span><span>2 - 4</span></li>
+            <li><span>Intersecciones</span><span>1 - 2</span></li>
+            <li><span>Tablero</span><span>5×3 a 6×6</span></li>
+          </ul>
+        </div>
+        <div class="dificultad">
+          <div class="nivel-3"></div>
+          <span class="badge-nivel badge-rojo">NIVEL 3</span>
+          <h3>Innovación</h3>
+          <p>Máxima complejidad con múltiples intersecciones.</p>
+          <ul class="specs">
+            <li><span>Curvas 90°</span><span>Mín. 8</span></li>
+            <li><span>Discontinuidades</span><span>Mín. 4</span></li>
+            <li><span>Intersecciones</span><span>2 - 6</span></li>
+            <li><span>Tablero</span><span>5×4 a 6×6</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DESCARGA -->
+  <section id="descarga">
+    <div class="container">
+      <div class="descarga">
+        <h2>Descarga SIGEPIROS</h2>
+        <p>Ejecutables compilados para todas las plataformas. También disponible el código fuente completo.</p>
+        <div class="plataformas">
+          <a href="https://github.com/CBer35/generador-pista-sigue-lineas-siguepiros/releases/latest" class="plataforma">🪟 Windows (.exe)</a>
+          <a href="https://github.com/CBer35/generador-pista-sigue-lineas-siguepiros/releases/latest" class="plataforma">🐧 Linux</a>
+          <a href="https://github.com/CBer35/generador-pista-sigue-lineas-siguepiros/releases/latest" class="plataforma">🍎 macOS</a>
+          <a href="https://github.com/CBer35/generador-pista-sigue-lineas-siguepiros/releases/latest" class="plataforma">🤖 Android</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MINCYT -->
+  <section id="mincyt">
+    <div class="container">
+      <span class="section-tag">Institucional</span>
+      <h2 class="section-title">Apoyo Institucional</h2>
+      <p class="section-desc">
+        Proyecto alineado con los objetivos de fomento de la robótica educativa
+        y la ciencia abierta en Venezuela.
+      </p>
+      <div class="mincyt">
+        <div class="mincyt-logo">🔬</div>
+        <div>
+          <h3>Ministerio de Ciencia, Tecnología e Innovación</h3>
+          <p>
+            MINCYT Venezuela — Institución encargada de promover la investigación
+            científica, el desarrollo tecnológico y la innovación para el bienestar
+            del pueblo venezolano. Este proyecto contribuye a la formación de
+            nuevas generaciones de ingenieros y robóticos.
+          </p>
+          <div class="venezuela">
+            <div class="bandera-mini"></div>
+            Hecho con orgullo en Venezuela 🇻🇪
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-links">
+      <a href="https://github.com/CBer35/generador-pista-sigue-lineas-siguepiros">Repositorio</a>
+      <a href="https://github.com/eduroboticave/sigepiros">Proyecto Original</a>
+      <a href="https://github.com/CBer35/generador-pista-sigue-lineas-siguepiros/releases">Descargas</a>
+      <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Licencia CC BY-NC-SA 4.0</a>
+    </div>
+    <p>
+      SIGEPIROS V1.2.3 — Creado originalmente por <strong>Jesús Del Mar Rodríguez</strong><br>
+      Reconstrucción del código fuente descompilado · Licencia CC BY-NC-SA 4.0
+    </p>
+    <p style="margin-top: 1rem; opacity: .6;">
+      Proyecto educativo sin fines de lucro · Venezuela
+    </p>
+  </footer>
+
+</body>
+</html>
