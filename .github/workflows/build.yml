@@ -95,6 +95,10 @@ jobs:
             zlib1g-dev libncurses5-dev libncursesw5-dev cmake libffi-dev libssl-dev
           pip install --upgrade pip
           pip install buildozer==1.5.0 cython==0.29.36
+          # Gradle/AGP requiere Java 17 (el runner trae Java 11 por defecto)
+          export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
+          echo "JAVA_HOME=$JAVA_HOME" >> $GITHUB_ENV
+          echo "$JAVA_HOME/bin" >> $GITHUB_PATH
           # Asegurar que aclocal encuentre libtool.m4 (evita LT_SYS_SYMBOL_USCORE)
           export ACLOCAL_PATH=/usr/share/aclocal:$ACLOCAL_PATH
           echo "ACLOCAL_PATH=$ACLOCAL_PATH" >> $GITHUB_ENV
