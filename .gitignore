@@ -6,6 +6,7 @@ __pycache__/
 # PyInstaller
 build/
 dist/
+release/
 *.spec.bak
 
 # Virtual environments
