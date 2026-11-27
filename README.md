@@ -36,7 +36,7 @@ Binarios listos para usar en la sección de **[Releases](https://github.com/CBer
 |------------|---------|
 | 🪟 Windows | `Sigepiros-V1.2.3.exe` |
 | 🐧 Linux | `Sigepiros-V1.2.3-Linux` (dar permisos con `chmod +x`) |
-| 🤖 Android | APK (cuando la compilación automatizada lo genere) |
+| 🤖 Android | `Sigepiros-V1.2.3-Android.apk` (app nativa Kotlin, ~1 MB) |
 
 > 🌐 Página del proyecto: https://cber35.github.io/generador-pista-sigue-lineas-siguepiros/
 
@@ -99,17 +99,44 @@ reference:        # Referencia de direcciones (N, S, E, O)
 
 ```
 Sigepiros-V1.2.3-descompilado/
-├── main_1.py              # Interfaz gráfica (descompilado de .exe)
+├── main_1.py              # Interfaz gráfica de escritorio (PySide6)
 ├── pista_creator5.py      # Motor de generación (fuente original)
 ├── config_pista.yaml      # Definición de 19 piezas
 ├── presentacion.png       # Imagen de bienvenida
+├── logo.png               # Logo Olimpiadas de Robótica Creativa
+├── assets/                # Logos de MINCYT y Venezuela
 ├── 0.png - 18.png         # Imágenes de las piezas
-├── requirements.txt       # Dependencias
+├── requirements.txt       # Dependencias de escritorio
 ├── ejecutar.bat           # Script de ejecución
+├── android_native/        # App Android nativa (Kotlin + Gradle)
+│   ├── app/src/main/java/com/sigepiros/generator/
+│   │   ├── MainActivity.kt    # Interfaz y reporte de puntajes
+│   │   └── TrackGenerator.kt  # Generación y dibujo de la pista
+│   └── gradlew / gradlew.bat
 └── originales/            # Bytecode original para verificación
     ├── main_1.pyc
     └── pista_creator5.pyc
 ```
+
+## 📱 App Android nativa
+
+Además de la versión de escritorio, el repositorio incluye una **app Android nativa en Kotlin** (`android_native/`), sin Python ni Kivy:
+
+- Genera las mismas pistas (Aventura, Desafío, Innovación) y las mismas rondas.
+- Reglas equivalentes: mínimo de curvas, intersecciones y discontinuidades por dificultad.
+- Reporte de fichas y cálculo de puntajes idéntico a la versión de escritorio.
+- Dibujo vectorial de la pista (sin imágenes externas) y guardado como PNG en `Pictures/SIGEPIROS`.
+- APK de aproximadamente **1 MB**, compilado con Gradle y el SDK de Android.
+
+### Compilar el APK
+
+```bash
+cd android_native
+./gradlew assembleDebug
+# APK: app/build/outputs/apk/debug/app-debug.apk
+```
+
+Requiere JDK 17+ y Android SDK (compileSdk 36).
 
 ## 🚀 Instalación
 

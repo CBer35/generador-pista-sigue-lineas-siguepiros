@@ -30,5 +30,12 @@ android_app/.buildozer/
 android_app/bin/
 android_app/.gradle/
 
+# Android nativo (Kotlin / Gradle)
+android_native/.gradle/
+android_native/.kotlin/
+android_native/build/
+android_native/app/build/
+android_native/local.properties
+
 # Datos temporales
 *.log
