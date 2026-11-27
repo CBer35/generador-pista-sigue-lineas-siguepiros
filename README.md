@@ -4,7 +4,7 @@
 
 <div align="center">
 
-![SIGEPIROS Logo](https://raw.githubusercontent.com/eduroboticave/sigepiros/main/presentacion.png)
+![SIGEPIROS Logo](presentacion.png)
 
 **Creado con el apoyo del MINCYT**
 Ministerio de Ciencia, Tecnología e Innovación de Venezuela
@@ -27,6 +27,18 @@ SIGEPIROS (Sistema Generador de Pistas para Robótica Educativa) es una herramie
 - **Nivel Innovación**: Avanzado (5x4 - 6x6 con múltiples intersecciones)
 
 El programa genera pistas visuales que pueden ser impresas y utilizadas por robots seguidores de línea en competencias educativas.
+
+## 📥 Descargas
+
+Binarios listos para usar en la sección de **[Releases](https://github.com/CBer35/generador-pista-sigue-lineas-siguepiros/releases/latest)**:
+
+| Plataforma | Archivo |
+|------------|---------|
+| 🪟 Windows | `Sigepiros-V1.2.3.exe` |
+| 🐧 Linux | `Sigepiros-V1.2.3-Linux` (dar permisos con `chmod +x`) |
+| 🤖 Android | APK (cuando la compilación automatizada lo genere) |
+
+> 🌐 Página del proyecto: https://cber35.github.io/generador-pista-sigue-lineas-siguepiros/
 
 ## 🤖 Funciones Principales
 
@@ -108,8 +120,8 @@ Sigepiros-V1.2.3-descompilado/
 
 1. **Clonar o descargar el repositorio**
 ```bash
-git clone https://github.com/eduroboticave/sigepiros.git
-cd sigepiros
+git clone https://github.com/CBer35/generador-pista-sigue-lineas-siguepiros.git
+cd generador-pista-sigue-lineas-siguepiros
 ```
 
 2. **Instalar dependencias**
